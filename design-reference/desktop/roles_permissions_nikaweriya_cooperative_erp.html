@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roles &amp; Permissions — Nikaweriya Cooperative Society ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'maroon-brand': '#8E0B56',
+        'sidebar-plum': '#8E0B56',
+        'sidebar-plum-deep': '#590638',
+        'icon-accent': '#A81768',
+        'soft-gold': '#D6A43B',
+        'soft-gold-tint': '#F9F3E5',
+        'on-soft-gold-tint': '#5C4300',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#8E0B56',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6DCEB',
+        'light-on-primary-container': '#590638',
+        'light-secondary': '#7B5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD7',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#00513D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCFCE7',
+        'light-on-tertiary-container': '#003829',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF6FA',
+        'light-on-background': '#29212A',
+        'light-surface': '#FFF6FA',
+        'light-surface-dim': '#EDDEEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBFF',
+        'light-surface-container': '#F6DCEB',
+        'light-surface-container-high': '#EDDEEB',
+        'light-surface-container-highest': '#E4D3E0',
+        'light-on-surface': '#29212A',
+        'light-surface-variant': '#F6DCEB',
+        'light-on-surface-variant': '#4D444E',
+        'light-outline': '#7F747F',
+        'light-outline-variant': '#D0C2CF',
+        'light-inverse-surface': '#29212A',
+        'light-inverse-on-surface': '#FFF6FA',
+        'light-inverse-primary': '#FFB0CE',
+        'dark-primary': '#FFB0CE',
+        'dark-on-primary': '#590638',
+        'dark-primary-container': '#8E0B56',
+        'dark-on-primary-container': '#F6DCEB',
+        'dark-secondary': '#D6A43B',
+        'dark-on-secondary': '#261900',
+        'dark-secondary-container': '#5D4200',
+        'dark-on-secondary-container': '#FFEFD7',
+        'dark-tertiary': '#90D4BA',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#00513D',
+        'dark-on-tertiary-container': '#BBFFE3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B151B',
+        'dark-on-background': '#EDDEEB',
+        'dark-surface': '#1B151B',
+        'dark-surface-dim': '#140F14',
+        'dark-surface-bright': '#362E37',
+        'dark-surface-container-lowest': '#140F14',
+        'dark-surface-container-low': '#211922',
+        'dark-surface-container': '#29212A',
+        'dark-surface-container-high': '#362E37',
+        'dark-surface-container-highest': '#433A44',
+        'dark-on-surface': '#EDDEEB',
+        'dark-surface-variant': '#3E2B32',
+        'dark-on-surface-variant': '#D0C2CF',
+        'dark-outline': '#998D98',
+        'dark-outline-variant': '#4D444E',
+        'dark-inverse-surface': '#FFF6FA',
+        'dark-inverse-on-surface': '#29212A',
+        'dark-inverse-primary': '#8E0B56',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Noto+Sans+Sinhala:wght@400;600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Lato', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif; }
+    .sidebar-link { transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1); }
+    .sidebar-link:hover { transform: translateX(3px); }
+    .sidebar-link .sidebar-icon { transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1); }
+    .sidebar-link:hover .sidebar-icon { transform: scale(1.08); }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-link, .sidebar-link .sidebar-icon { transition: none; }
+      .sidebar-link:hover, .sidebar-link:hover .sidebar-icon { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Official #8E0B56 & White Executive Sidebar -->
+  <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 bg-sidebar-plum text-light-on-primary border-r border-sidebar-plum-deep min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-4 py-4 bg-sidebar-plum-deep text-light-on-primary border-b border-sidebar-plum flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-surface-container-lowest border-2 border-light-surface-container-lowest p-0.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEPUam123k7Pn6VYmo1gvvcfazNmhEFCqTFdI_UGuMCVFu9RkmkRRN8GhnqPcRvfsqDJc7HBJEGvnPqheRqBHgfgUXUgEcsuEQhL3lg3SdtXdEXtPkDLxdseCAurqRXzK1OyeYuXT_gqcJKCcib7HFwXF1CgumdfnbngSpTC-RE_mdCfrn8ut5dIx4MKNkz2O1aaY65ViqIDEm0KFkG7m2TgffILOmJpFOremHWPjs_N2AhHeggs8Tt4s" alt="Nikaweriya Cooperative Society Logo" class="w-full h-full object-contain">
+          </div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-primary leading-tight">Nikaweriya Co-op</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">Members ERP v4.2</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar" class="w-7 h-7 rounded bg-sidebar-plum text-light-on-primary border border-light-primary-container flex items-center justify-center shrink-0 hover:bg-light-surface-container-lowest hover:text-sidebar-plum transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main Navigation" class="p-3 flex flex-col gap-4">
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Core</span>
+          <a href="../dashboard/Dashboard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="../member-management/MemberManagement.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">groups</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Member Management</span>
+          </a>
+          <a href="../add-member/AddMemberWizard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Add New Member</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Operations</span>
+          <a href="../ai-extraction-review/AIExtractionReview.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">AI Document Scanner</span>
+          </a>
+          <a href="../qr-membership-card/QRMembershipCard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">QR Membership Cards</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Recommendations</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Cooperative Bank Info</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Organization</span>
+          <a href="../officer-management/OfficerManagement.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Officers &amp; Staff</span>
+          </a>
+          <a href="../roles-permissions/RolesPermissions.html" aria-current="page" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-sidebar-plum border border-light-surface-container-lowest">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-sidebar-plum shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Roles &amp; Permissions</span>
+            </span>
+            <span class="sidebar-label w-2 h-2 rounded-full bg-sidebar-plum shrink-0" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Communication</span>
+          <a href="../sms-center/SMSCenter.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">sms</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">SMS Management</span>
+          </a>
+          <a href="../notification-centre/NotificationCentre.html" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Notifications</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">5</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Security &amp; System</span>
+          <a href="../audit-logs/AuditLogs.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Audit Logs</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">System Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-sidebar-plum-deep">
+      <div class="rounded-lg bg-sidebar-plum-deep border border-light-primary-container p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-light-on-primary">LAN Server</span>
+          <span class="inline-flex items-center gap-1.5 text-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success-container" aria-hidden="true"></span>
+            <span class="sidebar-label">Online</span>
+          </span>
+        </div>
+        <div class="sidebar-label flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">SMS &amp; AI Cloud</span>
+          <span class="font-label text-label-sm text-success-container">Connected</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">search</span>
+        <input type="search" placeholder="Search roles, permissions, or assigned users..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-3 py-2 text-body-md">
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-md font-label">EN / සිං / த</button>
+        <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-lO0P_oaq3nEGgPsGCHnHNqYCbmV0EUku6oyUGxJSxQjsoVHpawwxSpXiHRGc_X4JiflYh53NT74MOsRM5WGJMC_LGQuwcQn4dSSn5JJtw_I-oryZjATlxrdSVyY0p4WQkGMYX12f8KcqIUE5P3MlKkePund3kWLS1z5h1bG31bX_CyB1nq3dBgcGIMGyR9rLN-rcJ217yn-e5WaEdFBpWDJrpiX4vFSLXTdIveb-iyiMP4ueLR_0" alt="K. M. Kumara" class="w-9 h-9 rounded-full object-cover border border-soft-gold">
+          <div class="hidden md:flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface">K. M. Kumara</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Senior Member Manager</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-light-on-surface-variant">
+            <a href="../dashboard/Dashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-surface font-label">Roles &amp; Permissions (RBAC)</span>
+          </nav>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Role-Based Access Control Matrix</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md">Duplicate Role</button>
+          <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">+ Create Custom Role</button>
+        </div>
+      </div>
+
+      <!-- Security Enforcement Banner -->
+      <div class="rounded-lg bg-soft-gold-tint border border-soft-gold px-4 py-3 flex items-center gap-3">
+        <span class="material-symbols-outlined text-on-soft-gold-tint text-title-lg" aria-hidden="true">security</span>
+        <p class="font-body text-body-md text-on-soft-gold-tint">
+          <strong>Backend-Enforced Least Privilege:</strong> Permissions are validated server-side. Users cannot escalate their own privileges, and all role edits are recorded in the Audit Log.
+        </p>
+      </div>
+
+      <!-- Split Layout: Configurable Roles List + Permission Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Roles List -->
+        <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <span class="px-2 py-1 font-label text-label-sm text-light-on-surface-variant uppercase">Configurable Roles (12)</span>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Super Administrator</span><span class="font-mono text-label-sm">1</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-label text-label-md bg-light-primary text-light-on-primary flex justify-between"><span>Executive Officer</span><span class="font-mono text-label-sm">3</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Secretary</span><span class="font-mono text-label-sm">2</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Chairman</span><span class="font-mono text-label-sm">1</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Treasurer</span><span class="font-mono text-label-sm">1</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Membership Officer</span><span class="font-mono text-label-sm">6</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Finance Officer</span><span class="font-mono text-label-sm">4</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Field Officer</span><span class="font-mono text-label-sm">10</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Data Entry Officer</span><span class="font-mono text-label-sm">4</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Auditor</span><span class="font-mono text-label-sm">1</span></button>
+          <button type="button" class="px-3 py-2 rounded text-left font-body text-body-md hover:bg-light-surface-container flex justify-between"><span>Read-Only User</span><span class="font-mono text-label-sm">1</span></button>
+        </aside>
+
+        <!-- Permission Matrix -->
+        <section class="lg:col-span-9 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Executive Officer — Permission Matrix</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Assigned to 3 officers • Least-privilege configuration</p>
+            </div>
+            <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Role Permissions</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-md">Module</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">View</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">Create</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">Edit</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">Delete</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">Approve</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">Export</th>
+                  <th class="px-3 py-3 font-label text-label-sm text-center">Manage</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr><td class="px-4 py-2.5 font-label text-label-md">Dashboard</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">Member Management</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">Member Registration &amp; Approval</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">Member Documents &amp; QR Cards</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">Officers &amp; Staff</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">Financial &amp; Share Contributions</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">SMS Management</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" class="rounded text-light-primary"></td></tr>
+                <tr><td class="px-4 py-2.5 font-label text-label-md">System Settings &amp; Audit Logs</td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" disabled class="rounded text-light-outline"></td><td class="text-center"><input type="checkbox" disabled class="rounded text-light-outline"></td><td class="text-center"><input type="checkbox" disabled class="rounded text-light-outline"></td><td class="text-center"><input type="checkbox" disabled class="rounded text-light-outline"></td><td class="text-center"><input type="checkbox" checked class="rounded text-light-primary"></td><td class="text-center"><input type="checkbox" disabled class="rounded text-light-outline"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

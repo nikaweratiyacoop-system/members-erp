@@ -1,0 +1,885 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  slug        String           @unique
+  description String?
+  isSystem    Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  users       User[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  module      String
+  action      String
+  code        String           @unique
+  description String?
+  roles       RolePermission[]
+
+  @@unique([module, action])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model Department {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  nameSi      String?
+  nameTa      String?
+  description String?
+  officers    Officer[]
+}
+
+model Officer {
+  id                  String   @id @default(cuid())
+  officerCode         String   @unique
+  fullNameEn          String
+  fullNameSi          String?
+  fullNameTa          String?
+  nic                 String   @unique
+  mobile              String
+  whatsapp            String?
+  email               String?
+  departmentId        String
+  department          Department @relation(fields: [departmentId], references: [id])
+  designation         String
+  institutionName     String?
+  recommenderCategory String?
+  employmentType      String   @default("Permanent")
+  appointmentDate     String
+  photoPath           String?
+  responsibilities    String   @default("[]")
+  status              String   @default("ACTIVE")
+  deletedAt           DateTime?
+  deletedByUserId     String?
+  deletedByName       String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  user                User?
+  assignedMembers     Member[] @relation("AssignedOfficer")
+  gnDivisions         GnDivision[] @relation("GnOfficer")
+  recommendations     Recommendation[]
+  smsRecipients       SmsRecipient[]
+
+  @@index([recommenderCategory])
+}
+
+model User {
+  id                     String    @id @default(cuid())
+  username               String    @unique
+  email                  String?   @unique
+  passwordHash           String
+  displayName            String
+  isActive               Boolean   @default(true)
+  mustChangePassword     Boolean   @default(false)
+  lastLoginAt            DateTime?
+  failedLoginAttempts    Int       @default(0)
+  lockedUntil            DateTime?
+  passwordResetToken     String?
+  passwordResetExpiresAt DateTime?
+  roleId                 String
+  role                   Role      @relation(fields: [roleId], references: [id])
+  officerId              String?   @unique
+  officer                Officer?  @relation(fields: [officerId], references: [id])
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  sessions               Session[]
+  notifications          Notification[]
+  notificationPref       NotificationPreference?
+  auditLogs              AuditLog[]
+}
+
+model Session {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  ipAddress   String?
+  userAgent   String?
+  workstation String?
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Member {
+  id                    String   @id @default(cuid())
+  membershipNo          String   @unique
+  fullNameEn            String
+  nameWithInitialsEn    String?
+  nameWithInitialsSi    String?
+  fullNameSi            String?
+  fullNameTa            String?
+  nic                   String   @unique
+  dob                   String
+  gender                String
+  civilStatus           String   @default("Married")
+  address               String
+  province              String   @default("North Western")
+  district              String   @default("Kurunegala")
+  divisionalSecretariat String   @default("Nikaweratiya")
+  gnDivision            String
+  electoralDivisionId   String?
+  electoralDivision     ElectoralDivision? @relation(fields: [electoralDivisionId], references: [id])
+  gnDivisionId          String?
+  gnDivisionRef         GnDivision?        @relation(fields: [gnDivisionId], references: [id])
+  pollingStationId      String?
+  pollingStation        PollingStation?    @relation(fields: [pollingStationId], references: [id])
+  serviceCenter         String   @default("Nikaweriya Head Office")
+  village               String?
+  mobile                String
+  whatsapp              String?
+  email                 String?
+  emergencyContact      String?
+  category              String   @default("Ordinary Member — Class A")
+  status                String   @default("DRAFT")
+  registrationDate      String
+  approvedAt            DateTime?
+  photoPath             String?
+  signatureDataUrl      String?
+  thumbprintPath        String?
+  assignedOfficerId     String?
+  assignedOfficer       Officer? @relation("AssignedOfficer", fields: [assignedOfficerId], references: [id])
+  shareCount            Int      @default(1)
+  totalSharesAmount     Float    @default(0)
+  remarks               String?
+  bankName              String?
+  bankBranch            String?
+  bankAccountHolder     String?
+  bankAccountEncrypted  String?
+  bankAccountMasked     String?
+  bankDocumentPath      String?
+  lossDate              String?
+  lossReason            String?
+  lossRemarks           String?
+  isUpdatedProfile      Boolean  @default(false)
+  lastProfileUpdatedAt  DateTime?
+  createdByUserId       String?
+  updatedByUserId       String?
+  deletedAt             DateTime?
+  deletedByUserId       String?
+  deletedByName         String?
+  deleteReason          String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  applications       MembershipApplication[]
+  documents          MembershipDocument[]
+  successors         MemberSuccessor[]
+  shareContributions ShareContribution[]
+  qrIdentifiers      MembershipQrIdentifier[]
+  workflows          ApprovalWorkflow[]
+  recommendations    Recommendation[]
+  smsRecipients      SmsRecipient[]
+  statusHistory      MemberStatusHistory[]
+  modificationLogs   MemberModificationLog[]
+  assignmentHistory  AdministrativeAssignmentHistory[]
+
+  @@index([gnDivision])
+  @@index([electoralDivisionId])
+  @@index([gnDivisionId])
+  @@index([pollingStationId])
+  @@index([serviceCenter])
+  @@index([status])
+  @@index([registrationDate])
+  @@index([isUpdatedProfile])
+  @@index([fullNameEn])
+  @@index([nameWithInitialsEn])
+  @@index([mobile])
+  @@index([whatsapp])
+  @@index([deletedAt])
+}
+
+model MemberModificationLog {
+  id              String   @id @default(cuid())
+  memberId        String
+  member          Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  changedByUserId String?
+  changedByName   String
+  fieldName       String
+  previousValue   String?
+  newValue        String?
+  createdAt       DateTime @default(now())
+
+  @@index([memberId, createdAt])
+}
+
+model MemberStatusHistory {
+  id          String   @id @default(cuid())
+  memberId    String
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  fromStatus  String?
+  toStatus    String
+  reason      String?
+  changedBy   String
+  createdAt   DateTime @default(now())
+
+  @@index([memberId])
+}
+
+model MembershipApplication {
+  id                             String   @id @default(cuid())
+  draftCode                      String   @unique
+  memberId                       String   @unique
+  member                         Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  currentStep                    Int      @default(1)
+  status                         String   @default("DRAFT")
+  requireOfficerReview           Boolean  @default(true)
+  requireGnRecommendation        Boolean  @default(true)
+  requireCommitteeRecommendation Boolean  @default(true)
+  requireBoardApproval           Boolean  @default(true)
+  aiExtractionId                 String?
+  submittedAt                    DateTime?
+  reviewedAt                     DateTime?
+  approvedAt                     DateTime?
+  rejectedReason                 String?
+  createdByUserId                String?
+  createdAt                      DateTime @default(now())
+  updatedAt                      DateTime @updatedAt
+  workflow                       ApprovalWorkflow?
+}
+
+model AiExtraction {
+  id                  String    @id @default(cuid())
+  documentName        String
+  filePath            String
+  mimeType            String
+  status              String    @default("PENDING_REVIEW")
+  ocrEngine           String    @default("tesseract.js")
+  languageHints       String    @default("eng+sin+tam")
+  extractedFieldsJson String
+  rawText             String?
+  overallConfidence   Int       @default(0)
+  reviewedByUserId    String?
+  reviewedAt          DateTime?
+  confirmedMemberId   String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model MembershipDocument {
+  id               String   @id @default(cuid())
+  memberId         String
+  member           Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  docType          String
+  fileName         String
+  filePath         String
+  mimeType         String
+  fileSize         Int
+  verified         Boolean  @default(false)
+  uploadedByUserId String?
+  createdAt        DateTime @default(now())
+
+  @@index([memberId])
+  @@index([docType])
+}
+
+model MemberSuccessor {
+  id              String   @id @default(cuid())
+  memberId        String
+  member          Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  fullName        String
+  relationship    String
+  nic             String?
+  mobile          String?
+  address         String?
+  sharePercentage Int      @default(100)
+  createdAt       DateTime @default(now())
+
+  @@index([memberId])
+}
+
+model ShareContribution {
+  id               String   @id @default(cuid())
+  memberId         String
+  member           Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  receiptNo        String   @unique
+  contributionDate String
+  amountLkr        Float
+  shareUnits       Int      @default(1)
+  paymentMethod    String   @default("Cash")
+  remarks          String?
+  recordedByUserId String?
+  createdAt        DateTime @default(now())
+
+  @@index([memberId])
+}
+
+model MembershipQrIdentifier {
+  id               String    @id @default(cuid())
+  memberId         String
+  member           Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  qrToken          String    @unique
+  verificationSlug String    @unique
+  status           String    @default("ACTIVE")
+  issuedAt         DateTime  @default(now())
+  revokedAt        DateTime?
+  issuedByUserId   String?
+
+  @@index([memberId])
+}
+
+model ApprovalWorkflow {
+  id              String                @id @default(cuid())
+  applicationId   String                @unique
+  application     MembershipApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  memberId        String
+  member          Member                @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  currentStage    String                @default("OFFICER_REVIEW")
+  status          String                @default("IN_PROGRESS")
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  recommendations Recommendation[]
+
+  @@index([memberId])
+}
+
+model Recommendation {
+  id                 String           @id @default(cuid())
+  workflowId         String
+  workflow           ApprovalWorkflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  memberId           String
+  member             Member           @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  stage              String
+  recommenderType    String?
+  officerName        String?
+  officerDesignation String?
+  institutionName    String?
+  recommendationDate String?
+  documentPath       String?
+  decision           String           @default("PENDING")
+  remarks            String?
+  officerId          String?
+  officer            Officer?         @relation(fields: [officerId], references: [id])
+  decidedByName      String?
+  decidedAt          DateTime?
+  createdAt          DateTime         @default(now())
+
+  @@index([workflowId])
+  @@index([memberId])
+  @@index([recommenderType])
+}
+
+model SmsGateway {
+  id                 String    @id @default(cuid())
+  name               String
+  provider           String
+  apiUrl             String
+  senderId           String
+  username           String?
+  encryptedPassword  String?
+  encryptedApiKey    String?
+  encryptedApiSecret String?
+  maskedApiKey       String    @default("••••••••••••")
+  customHeadersJson  String?
+  accountBalanceLkr  Float     @default(18450)
+  remainingCredits   Int       @default(9225)
+  isActive           Boolean   @default(true)
+  lastTestedAt       DateTime?
+  lastTestStatus     String?
+  updatedAt          DateTime  @updatedAt
+}
+
+model SmsTemplate {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  name          String
+  category      String
+  language      String   @default("en")
+  body          String
+  variablesJson String   @default("[]")
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model SmsMessage {
+  id              String         @id @default(cuid())
+  batchCode       String         @unique
+  mode            String
+  targetGroup     String
+  body            String
+  language        String         @default("en")
+  segmentsCount   Int            @default(1)
+  status          String         @default("SENT")
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  totalRecipients Int            @default(0)
+  deliveredCount  Int            @default(0)
+  failedCount     Int            @default(0)
+  createdByUserId String?
+  createdAt       DateTime       @default(now())
+  recipients      SmsRecipient[]
+}
+
+model SmsRecipient {
+  id               String     @id @default(cuid())
+  smsMessageId     String
+  smsMessage       SmsMessage @relation(fields: [smsMessageId], references: [id], onDelete: Cascade)
+  memberId         String?
+  member           Member?    @relation(fields: [memberId], references: [id])
+  officerId        String?
+  officer          Officer?   @relation(fields: [officerId], references: [id])
+  recipientName    String
+  mobile           String
+  status           String     @default("PENDING")
+  gatewayMessageId String?
+  gatewayResponse  String?
+  deliveredAt      DateTime?
+  createdAt        DateTime   @default(now())
+
+  @@index([smsMessageId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String?
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  String
+  priority  String    @default("NORMAL")
+  title     String
+  message   String
+  linkUrl   String?
+  isRead    Boolean   @default(false)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, isRead])
+}
+
+model NotificationPreference {
+  id             String  @id @default(cuid())
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  approvalAlerts Boolean @default(true)
+  smsAlerts      Boolean @default(true)
+  systemAlerts   Boolean @default(true)
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorUserId  String?
+  actor        User?    @relation(fields: [actorUserId], references: [id])
+  actorName    String
+  actorRole    String
+  action       String
+  module       String
+  entityType   String?
+  entityId     String?
+  ipAddress    String
+  description  String
+  metadataJson String?
+  prevHash     String
+  recordHash   String
+  createdAt    DateTime @default(now())
+
+  @@index([module])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model BackupRecord {
+  id                String   @id @default(cuid())
+  backupType        String   @default("MANUAL")
+  fileName          String   @unique
+  filePath          String
+  sizeBytes         Int
+  checksumSha256    String
+  includesDocuments Boolean  @default(true)
+  verified          Boolean  @default(true)
+  createdByName     String
+  notes             String?
+  createdAt         DateTime @default(now())
+}
+
+model ImportJob {
+  id             String   @id @default(cuid())
+  fileName       String
+  fileType       String
+  totalRows      Int
+  importedCount  Int
+  duplicateCount Int
+  errorCount     Int
+  summaryJson    String
+  createdByName  String
+  createdAt      DateTime @default(now())
+}
+
+model SystemSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model MemberCategory {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String    @unique
+  description String?
+  isActive    Boolean   @default(true)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model ElectoralDivision {
+  id              String           @id @default(cuid())
+  code            String           @unique
+  name            String           @unique
+  nameSi          String?
+  nameTa          String?
+  description     String?
+  isActive        Boolean          @default(true)
+  deletedAt       DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  gnDivisions     GnDivision[]
+  pollingStations PollingStation[]
+  members         Member[]
+}
+
+model GnDivision {
+  id                  String             @id @default(cuid())
+  code                String             @unique
+  name                String
+  nameSi              String?
+  nameTa              String?
+  dsDivision          String             @default("Nikaweratiya")
+  district            String             @default("Kurunegala")
+  electoralDivisionId String?
+  electoralDivision   ElectoralDivision? @relation(fields: [electoralDivisionId], references: [id])
+  gnOfficerId         String?
+  gnOfficer           Officer?           @relation("GnOfficer", fields: [gnOfficerId], references: [id])
+  contactPhone        String?
+  contactEmail        String?
+  officeAddress       String?
+  notes               String?
+  isActive            Boolean            @default(true)
+  deletedAt           DateTime?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  pollingDivisionId   String?
+  pollingDivision     PollingStation?    @relation("PollingDivisionGns", fields: [pollingDivisionId], references: [id])
+  pollingStations     PollingStation[]
+  members             Member[]
+
+  @@index([electoralDivisionId])
+  @@index([gnOfficerId])
+}
+
+model PollingStation {
+  id                  String             @id @default(cuid())
+  code                String             @unique
+  name                String             @unique
+  nameSi              String?
+  nameTa              String?
+  address             String?
+  electoralDivisionId String?
+  electoralDivision   ElectoralDivision? @relation(fields: [electoralDivisionId], references: [id])
+  gnDivisionId        String?
+  gnDivision          GnDivision?        @relation(fields: [gnDivisionId], references: [id])
+  isActive            Boolean            @default(true)
+  deletedAt           DateTime?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  members             Member[]
+  assignedGnDivisions GnDivision[]       @relation("PollingDivisionGns")
+
+  @@index([electoralDivisionId])
+  @@index([gnDivisionId])
+}
+
+model AdministrativeAssignmentHistory {
+  id               String   @id @default(cuid())
+  memberId         String
+  member           Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  areaType         String
+  previousAreaId   String?
+  previousAreaName String?
+  newAreaId        String?
+  newAreaName      String?
+  assignedByUserId String?
+  assignedByName   String
+  remarks          String?
+  createdAt        DateTime @default(now())
+
+  @@index([memberId, areaType])
+}
+
+model ServiceCenter {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String    @unique
+  address     String?
+  phone       String?
+  isActive    Boolean   @default(true)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ============================================================================
+// CENTRALIZED LAN COMPUTER MANAGEMENT & DEVICE AUTHORIZATION
+// ============================================================================
+
+model RegisteredComputer {
+  id                 String    @id @default(cuid())
+  computerId         String    @unique // e.g. OFFICE-PC-001
+  computerName       String
+  assignedOfficerId  String?
+  assignedOfficerName String?
+  department         String?
+  lanIpAddress       String?
+  macAddress         String?
+  description        String?
+  computerType       String    @default("CLIENT") // CLIENT, SERVER, WORKSTATION, LAPTOP
+  status             String    @default("ACTIVE") // ACTIVE, INACTIVE, BLOCKED, PENDING, REVOKED, OFFLINE
+  isMainServer       Boolean   @default(false)
+  notes              String?
+  lastConnectedAt    DateTime?
+  lastLoginAt        DateTime?
+  lastHeartbeatAt    DateTime?
+  registeredByUserId String?
+  registeredAt       DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  credentials  DeviceCredential[]
+  heartbeats   DeviceHeartbeat[]
+  sessions     DeviceSession[]
+  activityLogs ComputerActivityLog[]
+
+  @@map("registered_computers")
+}
+
+model DeviceRegistrationRequest {
+  id                  String    @id @default(cuid())
+  requestId           String    @unique // e.g. REQ-2026-0001
+  requestedName       String
+  detectedIp          String?
+  userAgent           String?
+  notes               String?
+  status              String    @default("PENDING") // PENDING, APPROVED, REJECTED, EXPIRED
+  assignedComputerId  String?
+  assignedOfficerId   String?
+  assignedOfficerName String?
+  assignedDepartment  String?
+  reviewedByUserId    String?
+  reviewedAt          DateTime?
+  rejectionReason     String?
+  // Temporary one-time claim token hashed, or status polling token
+  claimTokenHash      String?
+  expiresAt           DateTime
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([status])
+  @@map("device_registration_requests")
+}
+
+model DeviceCredential {
+  id             String             @id @default(cuid())
+  computerId     String
+  computer       RegisteredComputer @relation(fields: [computerId], references: [id], onDelete: Cascade)
+  credentialHash String             @unique
+  issuedByUserId String?
+  issuedAt       DateTime           @default(now())
+  revokedAt      DateTime?
+  revokedByUserId String?
+  isActive       Boolean            @default(true)
+
+  @@index([computerId, isActive])
+  @@map("device_credentials")
+}
+
+model DeviceHeartbeat {
+  id         String             @id @default(cuid())
+  computerId String
+  computer   RegisteredComputer @relation(fields: [computerId], references: [id], onDelete: Cascade)
+  ipAddress  String?
+  userId     String?
+  sessionId  String?
+  status     String             @default("ONLINE")
+  createdAt  DateTime           @default(now())
+
+  @@index([computerId, createdAt])
+  @@map("device_heartbeats")
+}
+
+model DeviceSession {
+  id           String             @id @default(cuid())
+  computerId   String
+  computer     RegisteredComputer @relation(fields: [computerId], references: [id], onDelete: Cascade)
+  userId       String
+  username     String
+  displayName  String
+  ipAddress    String?
+  sessionToken String?
+  status       String             @default("ACTIVE") // ACTIVE, TERMINATED, EXPIRED
+  loginAt      DateTime           @default(now())
+  lastActivityAt DateTime         @default(now())
+  endedAt      DateTime?
+
+  @@index([computerId, status])
+  @@index([userId, status])
+  @@map("device_sessions")
+}
+
+model ComputerActivityLog {
+  id           String              @id @default(cuid())
+  eventId      String              @unique
+  computerId   String?
+  computer     RegisteredComputer? @relation(fields: [computerId], references: [id], onDelete: SetNull)
+  computerCode String?
+  userId       String?
+  username     String?
+  adminId      String?
+  eventType    String
+  description  String
+  sourceIp     String?
+  createdAt    DateTime            @default(now())
+
+  @@index([computerId, createdAt])
+  @@index([eventType, createdAt])
+  @@map("computer_activity_logs")
+}
+
+model DeviceSetting {
+  id                           String   @id @default("default")
+  maxClientComputers           Int      @default(4)
+  enableDeviceRegistration     Boolean  @default(true)
+  requireAdminApproval         Boolean  @default(true)
+  heartbeatIntervalSeconds     Int      @default(30)
+  offlineTimeoutSeconds        Int      @default(120)
+  sessionTimeoutMinutes        Int      @default(720)
+  allowDeviceReauthorization   Boolean  @default(true)
+  autoRevokeSessionOnBlock     Boolean  @default(true)
+  requestExpirationHours       Int      @default(24)
+  enforceDeviceAuthOnLan       Boolean  @default(true)
+  updatedByUserId              String?
+  updatedAt                    DateTime @updatedAt
+
+  @@map("device_settings")
+}
+
+model SystemHealthCheck {
+  id            String   @id @default(cuid())
+  checkType     String   @default("MANUAL_FULL") // BASIC_24H | COMPREHENSIVE_7D | MAINTENANCE_30D | MANUAL_FULL
+  overallStatus String   // HEALTHY | WARNING | CRITICAL
+  durationMs    Int      @default(0)
+  passedCount   Int      @default(0)
+  warningCount  Int      @default(0)
+  failedCount   Int      @default(0)
+  resultsJson   String   // JSON array of individual check results
+  triggeredBy   String   @default("SYSTEM")
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("system_health_checks")
+}
+
+model SystemErrorLog {
+  id              String    @id @default(cuid())
+  fingerprint     String    @unique
+  title           String
+  description     String
+  module          String
+  category        String    @default("RUNTIME") // DATABASE | BACKEND | FRONTEND | STORAGE | SECURITY | MODULE | RUNTIME
+  severity        String    @default("MEDIUM") // CRITICAL | HIGH | MEDIUM | LOW
+  status          String    @default("NEW") // NEW | OPEN | IN_PROGRESS | RESOLVED | IGNORED
+  frequency       Int       @default(1)
+  diagnosticJson  String?
+  firstDetectedAt DateTime  @default(now())
+  lastDetectedAt  DateTime  @default(now())
+  resolvedAt      DateTime?
+  resolvedBy      String?
+
+  @@index([status, severity])
+  @@index([lastDetectedAt])
+  @@map("system_error_logs")
+}
+
+model MaintenanceReminder {
+  id                 String    @id @default(cuid())
+  title              String
+  description        String?
+  dueDate            DateTime
+  recurrence         String    @default("MONTHLY") // ONCE | DAILY | WEEKLY | MONTHLY | QUARTERLY | CUSTOM_DAYS
+  customIntervalDays Int?
+  assignedTo         String?
+  priority           String    @default("MEDIUM") // HIGH | MEDIUM | LOW
+  status             String    @default("UPCOMING") // UPCOMING | OVERDUE | COMPLETED
+  completedAt        DateTime?
+  completedBy        String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status, dueDate])
+  @@map("maintenance_reminders")
+}
+
+model MaintenanceHistory {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("MAINTENANCE") // MAINTENANCE | UPDATE | RECOVERY | DIAGNOSTIC
+  description String?
+  performedBy String
+  status      String   @default("COMPLETED")
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("maintenance_history")
+}
+
+model SystemMonitoringSetting {
+  id                       String    @id @default("default")
+  basicCheckHours          Int       @default(24)
+  comprehensiveCheckDays   Int       @default(7)
+  maintenanceReviewDays    Int       @default(30)
+  nextBasicCheckAt         DateTime?
+  nextComprehensiveCheckAt DateTime?
+  nextMaintenanceReviewAt  DateTime?
+  enableAutoRecovery       Boolean   @default(true)
+  backupMaxAgeHours        Int       @default(24)
+  storageWarningPercent    Int       @default(85)
+  supportContactName       String?
+  supportContactEmail      String?
+  supportContactPhone      String?
+  updatedByUserId          String?
+  updatedAt                DateTime  @updatedAt
+
+  @@map("system_monitoring_settings")
+}
+
+model DiagnosticReport {
+  id            String   @id @default(cuid())
+  title         String
+  reportType    String   @default("FULL_DIAGNOSTIC")
+  overallStatus String
+  summaryJson   String
+  createdBy     String   @default("SYSTEM")
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("diagnostic_reports")
+}

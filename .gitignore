@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+dist/
+dist-ssr/
+*.local
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Local SQLite Database & WAL files (NEVER commit real member data)
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-shm
+prisma/*.db-wal
+backups/
+
+# Uploaded Documents & Images (stored in Supabase Storage in production)
+uploads/
+
+# Test & Automation Artifacts
+.playwright-mcp/
+test-results/
+playwright-report/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Profile — Nikaweriya Cooperative Society ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'maroon-brand': '#8E0B56',
+        'sidebar-plum': '#8E0B56',
+        'sidebar-plum-deep': '#590638',
+        'icon-accent': '#A81768',
+        'soft-gold': '#D6A43B',
+        'soft-gold-tint': '#F9F3E5',
+        'on-soft-gold-tint': '#5C4300',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#8E0B56',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6DCEB',
+        'light-on-primary-container': '#590638',
+        'light-secondary': '#7B5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD7',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#00513D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCFCE7',
+        'light-on-tertiary-container': '#003829',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF6FA',
+        'light-on-background': '#29212A',
+        'light-surface': '#FFF6FA',
+        'light-surface-dim': '#EDDEEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBFF',
+        'light-surface-container': '#F6DCEB',
+        'light-surface-container-high': '#EDDEEB',
+        'light-surface-container-highest': '#E4D3E0',
+        'light-on-surface': '#29212A',
+        'light-surface-variant': '#F6DCEB',
+        'light-on-surface-variant': '#4D444E',
+        'light-outline': '#7F747F',
+        'light-outline-variant': '#D0C2CF',
+        'light-inverse-surface': '#29212A',
+        'light-inverse-on-surface': '#FFF6FA',
+        'light-inverse-primary': '#FFB0CE',
+        'dark-primary': '#FFB0CE',
+        'dark-on-primary': '#590638',
+        'dark-primary-container': '#8E0B56',
+        'dark-on-primary-container': '#F6DCEB',
+        'dark-secondary': '#D6A43B',
+        'dark-on-secondary': '#261900',
+        'dark-secondary-container': '#5D4200',
+        'dark-on-secondary-container': '#FFEFD7',
+        'dark-tertiary': '#90D4BA',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#00513D',
+        'dark-on-tertiary-container': '#BBFFE3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B151B',
+        'dark-on-background': '#EDDEEB',
+        'dark-surface': '#1B151B',
+        'dark-surface-dim': '#140F14',
+        'dark-surface-bright': '#362E37',
+        'dark-surface-container-lowest': '#140F14',
+        'dark-surface-container-low': '#211922',
+        'dark-surface-container': '#29212A',
+        'dark-surface-container-high': '#362E37',
+        'dark-surface-container-highest': '#433A44',
+        'dark-on-surface': '#EDDEEB',
+        'dark-surface-variant': '#3E2B32',
+        'dark-on-surface-variant': '#D0C2CF',
+        'dark-outline': '#998D98',
+        'dark-outline-variant': '#4D444E',
+        'dark-inverse-surface': '#FFF6FA',
+        'dark-inverse-on-surface': '#29212A',
+        'dark-inverse-primary': '#8E0B56',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Noto+Sans+Sinhala:wght@400;600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Lato', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif; }
+    .sidebar-link { transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1); }
+    .sidebar-link:hover { transform: translateX(3px); }
+    .sidebar-link .sidebar-icon { transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1); }
+    .sidebar-link:hover .sidebar-icon { transform: scale(1.08); }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-link, .sidebar-link .sidebar-icon { transition: none; }
+      .sidebar-link:hover, .sidebar-link:hover .sidebar-icon { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Official #8E0B56 & White Executive Sidebar -->
+  <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 bg-sidebar-plum text-light-on-primary border-r border-sidebar-plum-deep min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-4 py-4 bg-sidebar-plum-deep text-light-on-primary border-b border-sidebar-plum flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-surface-container-lowest border-2 border-light-surface-container-lowest p-0.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEPUam123k7Pn6VYmo1gvvcfazNmhEFCqTFdI_UGuMCVFu9RkmkRRN8GhnqPcRvfsqDJc7HBJEGvnPqheRqBHgfgUXUgEcsuEQhL3lg3SdtXdEXtPkDLxdseCAurqRXzK1OyeYuXT_gqcJKCcib7HFwXF1CgumdfnbngSpTC-RE_mdCfrn8ut5dIx4MKNkz2O1aaY65ViqIDEm0KFkG7m2TgffILOmJpFOremHWPjs_N2AhHeggs8Tt4s" alt="Nikaweriya Cooperative Society Logo" class="w-full h-full object-contain">
+          </div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-primary leading-tight">Nikaweriya Co-op</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">Members ERP v4.2</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar" class="w-7 h-7 rounded bg-sidebar-plum text-light-on-primary border border-light-primary-container flex items-center justify-center shrink-0 hover:bg-light-surface-container-lowest hover:text-sidebar-plum transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main Navigation" class="p-3 flex flex-col gap-4">
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Core</span>
+          <a href="../dashboard/Dashboard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="../member-management/MemberManagement.html" aria-current="page" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-sidebar-plum border border-light-surface-container-lowest">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-sidebar-plum shrink-0" aria-hidden="true">groups</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Member Management</span>
+            </span>
+            <span class="sidebar-label w-2 h-2 rounded-full bg-sidebar-plum shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="../add-member/AddMemberWizard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Add New Member</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Operations</span>
+          <a href="../ai-extraction-review/AIExtractionReview.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">AI Document Scanner</span>
+          </a>
+          <a href="../qr-membership-card/QRMembershipCard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">QR Membership Cards</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Recommendations</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Cooperative Bank Info</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Organization</span>
+          <a href="../officer-management/OfficerManagement.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Officers &amp; Staff</span>
+          </a>
+          <a href="../roles-permissions/RolesPermissions.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Roles &amp; Permissions</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Communication</span>
+          <a href="../sms-center/SMSCenter.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">sms</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">SMS Management</span>
+          </a>
+          <a href="../notification-centre/NotificationCentre.html" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Notifications</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">5</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Security &amp; System</span>
+          <a href="../audit-logs/AuditLogs.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Audit Logs</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">System Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-sidebar-plum-deep">
+      <div class="rounded-lg bg-sidebar-plum-deep border border-light-primary-container p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-light-on-primary">LAN Server</span>
+          <span class="inline-flex items-center gap-1.5 text-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success-container" aria-hidden="true"></span>
+            <span class="sidebar-label">Online</span>
+          </span>
+        </div>
+        <div class="sidebar-label flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">SMS &amp; AI Cloud</span>
+          <span class="font-label text-label-sm text-success-container">Connected</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">search</span>
+        <input type="search" placeholder="Global search: Member, NIC, Officer, Document (Ctrl+K)..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden xl:flex flex-col items-end pr-2 border-r border-light-outline-variant">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-06 • 06:52 AM</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Workstation 01 (LAN)</span>
+        </div>
+        <button type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-md font-label text-light-on-surface hover:bg-light-surface-container">
+          EN / සිං / த
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">5</span>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-lO0P_oaq3nEGgPsGCHnHNqYCbmV0EUku6oyUGxJSxQjsoVHpawwxSpXiHRGc_X4JiflYh53NT74MOsRM5WGJMC_LGQuwcQn4dSSn5JJtw_I-oryZjATlxrdSVyY0p4WQkGMYX12f8KcqIUE5P3MlKkePund3kWLS1z5h1bG31bX_CyB1nq3dBgcGIMGyR9rLN-rcJ217yn-e5WaEdFBpWDJrpiX4vFSLXTdIveb-iyiMP4ueLR_0" alt="K. M. Kumara" class="w-9 h-9 rounded-full object-cover border border-soft-gold">
+          <div class="hidden md:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">K. M. Kumara</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Senior Member Manager</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 flex flex-col gap-5">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-light-on-surface-variant">
+        <a href="../dashboard/Dashboard.html" class="hover:text-light-primary">Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <a href="../member-management/MemberManagement.html" class="hover:text-light-primary">Member Management</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-light-on-surface font-label">NKW-2026-0412</span>
+      </nav>
+
+      <!-- Member Profile Header Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-wrap items-center justify-between gap-6">
+        <div class="flex flex-wrap items-center gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrClm3FDDRB9vNQY6PHctaz4fAX9pclNtq7V5yUH1UbN95JR4Vbs_ULGGRfdK-1deRJIi7gYzvQ-aUxJEhRjaEHbihXCiByZ6zTrnCW2efGg1SnZ9NDIQfhMiNZ0ETURP6YVTkspVDbxNZJwFjTKzFr8AlsG43qC6E7Yh9L6G4IVETL6k970z-JWzE0kqq6ElQgXchFOS4npgm3sy_7gN34CT8jztI1-GvKx7BWryIwPfPq_3kl-" alt="W. M. Ruwan Bandara" class="w-20 h-20 rounded-full object-cover border-2 border-soft-gold">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">W. M. Ruwan Bandara</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active Member</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">ඩබ්. එම්. රුවන් බණ්ඩාර • டபிள்யூ. எம். ருவன் பண்டார</p>
+            <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+              <span>Member No: <strong class="text-light-primary">NKW-2026-0412</strong></span>
+              <span>NIC: 19881234****</span>
+              <span>Registered: 2026-12-01</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Thumbnail + Primary Actions -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="../qr-membership-card/QRMembershipCard.html" class="flex items-center gap-2.5 p-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary">
+            <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">qr_code_2</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface">QR ID Card</span>
+              <span class="font-mono text-body-sm text-light-on-surface-variant">NKW-QR-8F4A</span>
+            </div>
+          </a>
+          <a href="../ai-extraction-review/AIExtractionReview.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-md text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">document_scanner</span>
+            AI Scan &amp; Update
+          </a>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-md text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            Print Profile
+          </button>
+          <a href="../add-member/AddMemberWizard.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            Edit Member
+          </a>
+        </div>
+      </section>
+
+      <!-- Profile Navigation Tabs -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+        <div role="tablist" aria-label="Member Profile Sections" class="flex overflow-x-auto border-b border-light-outline-variant bg-light-surface-container-low px-2">
+          <button type="button" role="tab" aria-selected="true" data-tab="overview" class="profile-tab px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap">Overview</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="personal" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Personal Information</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="membership" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Membership Details</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="shares" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Share Contributions</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="family" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Family &amp; Successors</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="documents" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Documents</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="signature" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Signature</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="history" class="profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Activity History</button>
+        </div>
+
+        <!-- Tab 1: Overview -->
+        <div data-tab-panel="overview" class="profile-panel p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 flex flex-col gap-5">
+            <!-- Approval & Recommendation Progress -->
+            <div class="border border-light-outline-variant rounded-lg p-4 flex flex-col gap-3">
+              <h2 class="font-title text-title-md text-light-on-surface">Approval &amp; Recommendation Verification</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div class="p-3 rounded bg-success-container text-on-success-container flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm">Officer Review</span>
+                  <span class="font-label text-label-md">Verified • K. M. Kumara</span>
+                  <span class="font-mono text-body-sm tabular-nums">2026-11-28</span>
+                </div>
+                <div class="p-3 rounded bg-success-container text-on-success-container flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm">GN Officer</span>
+                  <span class="font-label text-label-md">Recommended • 142-West</span>
+                  <span class="font-mono text-body-sm tabular-nums">2026-11-29</span>
+                </div>
+                <div class="p-3 rounded bg-success-container text-on-success-container flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm">Local Committee</span>
+                  <span class="font-label text-label-md">Approved • Chairman</span>
+                  <span class="font-mono text-body-sm tabular-nums">2026-11-30</span>
+                </div>
+                <div class="p-3 rounded bg-success-container text-on-success-container flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm">Final Approval</span>
+                  <span class="font-label text-label-md">Active Member</span>
+                  <span class="font-mono text-body-sm tabular-nums">2026-12-01</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Officer Remarks -->
+            <div class="border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface">Officer Remarks</h2>
+              <p class="font-body text-body-md text-light-on-surface">All original NIC, GN recommendation letter, and share deposit receipt (LKR 2,500) verified at Desk 01. QR Membership Card issued.</p>
+            </div>
+          </div>
+
+          <!-- Status Control & Sensitive Action Confirmation -->
+          <div class="flex flex-col gap-4">
+            <div class="border border-light-outline-variant rounded-lg p-4 bg-light-surface-container-low flex flex-col gap-3">
+              <h2 class="font-title text-title-md text-light-on-surface">Administrative Status Control</h2>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Membership Status</span>
+                <select id="status-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md">
+                  <option selected>Active</option>
+                  <option>Suspended</option>
+                  <option>Inactive (Deactivated)</option>
+                </select>
+              </label>
+              <button type="button" id="btn-status-confirm" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Update Membership Status</button>
+              <div id="status-confirm-box" class="hidden rounded border border-warning bg-warning-container p-3 flex flex-col gap-2">
+                <p class="font-body text-body-sm text-on-warning-container"><strong>Confirm Administrative Change:</strong> Changing membership status is logged in the permanent Audit Trail. Financial share history is always preserved.</p>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btn-confirm-yes" class="px-3 py-1 rounded bg-warning text-on-warning font-label text-label-sm">Confirm Change</button>
+                  <button type="button" id="btn-confirm-cancel" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface">Quick Card Actions</span>
+              <a href="../qr-membership-card/QRMembershipCard.html" class="px-3 py-2 rounded bg-soft-gold-tint border border-soft-gold text-on-soft-gold-tint font-label text-label-md text-center">Download QR Membership Card</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Personal Information -->
+        <div data-tab-panel="personal" class="profile-panel hidden p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Date of Birth</span><p class="font-mono text-body-md tabular-nums">1988-04-19</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Mobile / WhatsApp</span><p class="font-mono text-body-md tabular-nums">077 412 8890</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">GN Division</span><p class="font-body text-body-md">142 - Nikaweriya West</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Permanent Address</span><p class="font-body text-body-md">No. 112, Maho Road, Nikaweriya</p></div>
+        </div>
+
+        <!-- Tab 3: Membership Details -->
+        <div data-tab-panel="membership" class="profile-panel hidden p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Category</span><p class="font-body text-body-md">Ordinary Member — Class A</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Total Shares</span><p class="font-mono text-body-md tabular-nums">5 Shares (LKR 2,500.00)</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Assigned Officer</span><p class="font-body text-body-md">K. M. Kumara</p></div>
+        </div>
+
+        <!-- Tab 4: Share Contributions -->
+        <div data-tab-panel="shares" class="profile-panel hidden p-6">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-2 font-label text-label-md">Receipt No</th>
+                <th class="px-4 py-2 font-label text-label-md">Date</th>
+                <th class="px-4 py-2 font-label text-label-md">Amount (LKR)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr><td class="px-4 py-2 font-mono text-mono-md">RCP-2026-881</td><td class="px-4 py-2 font-mono text-mono-md">2026-12-01</td><td class="px-4 py-2 font-mono text-mono-md tabular-nums">2,500.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 5: Family & Successors -->
+        <div data-tab-panel="family" class="profile-panel hidden p-6">
+          <p class="font-label text-label-md text-light-on-surface">Primary Successor: N. K. Dilani Bandara (Spouse) — NIC: 19905140**** • Tel: 077 412 8891</p>
+        </div>
+
+        <!-- Tab 6: Documents -->
+        <div data-tab-panel="documents" class="profile-panel hidden p-6 flex flex-col gap-3">
+          <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-md">Original Scanned Application Form (3 pages)</span>
+            <a href="../ai-extraction-review/AIExtractionReview.html" class="font-label text-label-md text-light-primary hover:underline">Open in AI Reviewer</a>
+          </div>
+          <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-md">GN Division 142 Recommendation Letter (Signed)</span>
+            <button type="button" class="font-label text-label-md text-light-primary hover:underline">View PDF</button>
+          </div>
+        </div>
+
+        <!-- Tab 7: Signature -->
+        <div data-tab-panel="signature" class="profile-panel hidden p-6">
+          <p class="font-label text-label-md text-light-on-surface-variant mb-2">Preserved Original Signature Image</p>
+          <div class="max-w-sm border border-light-outline-variant rounded-lg p-4 bg-light-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUMjI--yAs8PVkjFM-_lstScBq7yhqoNaaDS_TXuZexsBalUCMGfmpyncO-uiXUIIoaDYnQJQNnHJfIMRAZg-JcQ25cSxW5J6mVskYvH2a1xLJ-dvjwRrLOUT8mR3KbCPXdkB7GeBbZiKhev0gfs4GzvE4-rnnbAyiC3tKjr6uK5AOGhviUXIAk9KeIL48HkYzN-PJTFJIAShceFXfJrQqTKcvFgWwgPIm0-awFgVoXpr7UiPQkvb2hA" alt="Member Signature" class="max-h-24 object-contain">
+          </div>
+        </div>
+
+        <!-- Tab 8: Activity History -->
+        <div data-tab-panel="history" class="profile-panel hidden p-6 flex flex-col gap-3">
+          <div class="border-l-2 border-light-primary pl-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">QR Membership Card Issued (NKW-QR-8F4A-91C2)</span>
+            <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">2026-12-01 14:20 • By K. M. Kumara</span>
+          </div>
+          <div class="border-l-2 border-light-outline-variant pl-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">Final Board Approval Completed</span>
+            <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">2026-12-01 11:05 • By Secretary</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.profile-tab');
+      var panels = document.querySelectorAll('.profile-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-tab') === target;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'profile-tab px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap'
+              : 'profile-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap';
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('hidden', p.getAttribute('data-tab-panel') !== target);
+          });
+        });
+      });
+
+      var btnConfirm = document.getElementById('btn-status-confirm');
+      var box = document.getElementById('status-confirm-box');
+      var btnCancel = document.getElementById('btn-confirm-cancel');
+      var btnYes = document.getElementById('btn-confirm-yes');
+      btnConfirm.addEventListener('click', function () { box.classList.remove('hidden'); });
+      btnCancel.addEventListener('click', function () { box.classList.add('hidden'); });
+      btnYes.addEventListener('click', function () { box.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>

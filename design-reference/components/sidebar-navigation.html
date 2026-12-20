@@ -1,0 +1,118 @@
+<!-- COMPONENT: sidebar-navigation (v2 #8E0B56 Plum & White Executive Sidebar) -->
+<aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 bg-sidebar-plum text-light-on-primary border-r border-sidebar-plum-deep min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-4 py-4 bg-sidebar-plum-deep text-light-on-primary border-b border-sidebar-plum flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-surface-container-lowest border-2 border-light-surface-container-lowest p-0.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEPUam123k7Pn6VYmo1gvvcfazNmhEFCqTFdI_UGuMCVFu9RkmkRRN8GhnqPcRvfsqDJc7HBJEGvnPqheRqBHgfgUXUgEcsuEQhL3lg3SdtXdEXtPkDLxdseCAurqRXzK1OyeYuXT_gqcJKCcib7HFwXF1CgumdfnbngSpTC-RE_mdCfrn8ut5dIx4MKNkz2O1aaY65ViqIDEm0KFkG7m2TgffILOmJpFOremHWPjs_N2AhHeggs8Tt4s" alt="Nikaweriya Cooperative Society Logo" class="w-full h-full object-contain">
+          </div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-primary leading-tight">Nikaweriya Co-op</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">Members ERP v4.2</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar" class="w-7 h-7 rounded bg-sidebar-plum text-light-on-primary border border-light-primary-container flex items-center justify-center shrink-0 hover:bg-light-surface-container-lowest hover:text-sidebar-plum transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main Navigation" class="p-3 flex flex-col gap-4">
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Core</span>
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-sidebar-plum border border-light-surface-container-lowest">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-sidebar-plum shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Dashboard</span>
+            </span>
+            <span class="sidebar-label w-2 h-2 rounded-full bg-sidebar-plum shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="../member-management/MemberManagement.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">groups</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Member Management</span>
+          </a>
+          <a href="../add-member/AddMemberWizard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Add New Member</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Operations</span>
+          <a href="../ai-extraction-review/AIExtractionReview.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">AI Document Scanner</span>
+          </a>
+          <a href="../qr-membership-card/QRMembershipCard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">QR Membership Cards</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Recommendations</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Cooperative Bank Info</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Organization</span>
+          <a href="../officer-management/OfficerManagement.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Officers &amp; Staff</span>
+          </a>
+          <a href="../roles-permissions/RolesPermissions.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Roles &amp; Permissions</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Communication</span>
+          <a href="../sms-center/SMSCenter.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">sms</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">SMS Management</span>
+          </a>
+          <a href="../notification-centre/NotificationCentre.html" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Notifications</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">5</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Security &amp; System</span>
+          <a href="../audit-logs/AuditLogs.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Audit Logs</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">System Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-sidebar-plum-deep">
+      <div class="rounded-lg bg-sidebar-plum-deep border border-light-primary-container p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-light-on-primary">LAN Server</span>
+          <span class="inline-flex items-center gap-1.5 text-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success-container" aria-hidden="true"></span>
+            <span class="sidebar-label">Online</span>
+          </span>
+        </div>
+        <div class="sidebar-label flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">SMS &amp; AI Cloud</span>
+          <span class="font-label text-label-sm text-success-container">Connected</span>
+        </div>
+      </div>
+    </div>
+  </aside>

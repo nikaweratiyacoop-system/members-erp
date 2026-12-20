@@ -1,0 +1,80 @@
+[
+  {
+    "screen": "add_member_wizard_nikaweriya_cooperative_erp",
+    "title": "Add Member Wizard \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 370369,
+    "isMobile": false
+  },
+  {
+    "screen": "ai_document_extraction_review_nikaweriya_cooperative_erp",
+    "title": "AI Document Extraction Review \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 349359,
+    "isMobile": false
+  },
+  {
+    "screen": "audit_logs_security_nikaweriya_cooperative_erp",
+    "title": "Audit Logs &amp; Security \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 338005,
+    "isMobile": false
+  },
+  {
+    "screen": "executive_dashboard_nikaweriya_cooperative_erp",
+    "title": "Executive Dashboard \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 368838,
+    "isMobile": false
+  },
+  {
+    "screen": "login_nikaweriya_cooperative_erp",
+    "title": "Login \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 334770,
+    "isMobile": false
+  },
+  {
+    "screen": "member_management_nikaweriya_cooperative_erp",
+    "title": "Member Management \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 361466,
+    "isMobile": false
+  },
+  {
+    "screen": "member_profile_nikaweriya_cooperative_erp",
+    "title": "Member Profile \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 358306,
+    "isMobile": false
+  },
+  {
+    "screen": "mobile_dashboard_nikaweriya_cooperative_erp",
+    "title": "Mobile Dashboard \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 337307,
+    "isMobile": true
+  },
+  {
+    "screen": "notification_centre_nikaweriya_cooperative_erp",
+    "title": "Notification Centre \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 336459,
+    "isMobile": false
+  },
+  {
+    "screen": "officers_staff_management_nikaweriya_cooperative_erp",
+    "title": "Officers &amp; Staff Management \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 358098,
+    "isMobile": false
+  },
+  {
+    "screen": "qr_membership_card_preview_nikaweriya_cooperative_erp",
+    "title": "QR Membership Card Preview \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 668329,
+    "isMobile": false
+  },
+  {
+    "screen": "roles_permissions_nikaweriya_cooperative_erp",
+    "title": "Roles &amp; Permissions \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 346458,
+    "isMobile": false
+  },
+  {
+    "screen": "sms_gateway_messaging_nikaweriya_cooperative_erp",
+    "title": "SMS Gateway &amp; Messaging \u2014 Nikaweriya Cooperative Society ERP",
+    "sizeBytes": 346882,
+    "isMobile": false
+  }
+]

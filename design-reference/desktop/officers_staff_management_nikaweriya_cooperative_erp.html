@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officers &amp; Staff Management — Nikaweriya Cooperative Society ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'maroon-brand': '#8E0B56',
+        'sidebar-plum': '#8E0B56',
+        'sidebar-plum-deep': '#590638',
+        'icon-accent': '#A81768',
+        'soft-gold': '#D6A43B',
+        'soft-gold-tint': '#F9F3E5',
+        'on-soft-gold-tint': '#5C4300',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#8E0B56',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F6DCEB',
+        'light-on-primary-container': '#590638',
+        'light-secondary': '#7B5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD7',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#00513D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCFCE7',
+        'light-on-tertiary-container': '#003829',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF6FA',
+        'light-on-background': '#29212A',
+        'light-surface': '#FFF6FA',
+        'light-surface-dim': '#EDDEEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFFBFF',
+        'light-surface-container': '#F6DCEB',
+        'light-surface-container-high': '#EDDEEB',
+        'light-surface-container-highest': '#E4D3E0',
+        'light-on-surface': '#29212A',
+        'light-surface-variant': '#F6DCEB',
+        'light-on-surface-variant': '#4D444E',
+        'light-outline': '#7F747F',
+        'light-outline-variant': '#D0C2CF',
+        'light-inverse-surface': '#29212A',
+        'light-inverse-on-surface': '#FFF6FA',
+        'light-inverse-primary': '#FFB0CE',
+        'dark-primary': '#FFB0CE',
+        'dark-on-primary': '#590638',
+        'dark-primary-container': '#8E0B56',
+        'dark-on-primary-container': '#F6DCEB',
+        'dark-secondary': '#D6A43B',
+        'dark-on-secondary': '#261900',
+        'dark-secondary-container': '#5D4200',
+        'dark-on-secondary-container': '#FFEFD7',
+        'dark-tertiary': '#90D4BA',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#00513D',
+        'dark-on-tertiary-container': '#BBFFE3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B151B',
+        'dark-on-background': '#EDDEEB',
+        'dark-surface': '#1B151B',
+        'dark-surface-dim': '#140F14',
+        'dark-surface-bright': '#362E37',
+        'dark-surface-container-lowest': '#140F14',
+        'dark-surface-container-low': '#211922',
+        'dark-surface-container': '#29212A',
+        'dark-surface-container-high': '#362E37',
+        'dark-surface-container-highest': '#433A44',
+        'dark-on-surface': '#EDDEEB',
+        'dark-surface-variant': '#3E2B32',
+        'dark-on-surface-variant': '#D0C2CF',
+        'dark-outline': '#998D98',
+        'dark-outline-variant': '#4D444E',
+        'dark-inverse-surface': '#FFF6FA',
+        'dark-inverse-on-surface': '#29212A',
+        'dark-inverse-primary': '#8E0B56',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Noto+Sans+Sinhala:wght@400;600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Lato', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif; }
+    .sidebar-link { transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1); }
+    .sidebar-link:hover { transform: translateX(3px); }
+    .sidebar-link .sidebar-icon { transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1); }
+    .sidebar-link:hover .sidebar-icon { transform: scale(1.08); }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-link, .sidebar-link .sidebar-icon { transition: none; }
+      .sidebar-link:hover, .sidebar-link:hover .sidebar-icon { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Official #8E0B56 & White Executive Sidebar -->
+  <aside id="app-sidebar" class="hidden lg:flex w-64 shrink-0 bg-sidebar-plum text-light-on-primary border-r border-sidebar-plum-deep min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-4 py-4 bg-sidebar-plum-deep text-light-on-primary border-b border-sidebar-plum flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-surface-container-lowest border-2 border-light-surface-container-lowest p-0.5 shrink-0 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEPUam123k7Pn6VYmo1gvvcfazNmhEFCqTFdI_UGuMCVFu9RkmkRRN8GhnqPcRvfsqDJc7HBJEGvnPqheRqBHgfgUXUgEcsuEQhL3lg3SdtXdEXtPkDLxdseCAurqRXzK1OyeYuXT_gqcJKCcib7HFwXF1CgumdfnbngSpTC-RE_mdCfrn8ut5dIx4MKNkz2O1aaY65ViqIDEm0KFkG7m2TgffILOmJpFOremHWPjs_N2AhHeggs8Tt4s" alt="Nikaweriya Cooperative Society Logo" class="w-full h-full object-contain">
+          </div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-primary leading-tight">Nikaweriya Co-op</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">Members ERP v4.2</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar" class="w-7 h-7 rounded bg-sidebar-plum text-light-on-primary border border-light-primary-container flex items-center justify-center shrink-0 hover:bg-light-surface-container-lowest hover:text-sidebar-plum transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main Navigation" class="p-3 flex flex-col gap-4">
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Core</span>
+          <a href="../dashboard/Dashboard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="../member-management/MemberManagement.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">groups</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Member Management</span>
+          </a>
+          <a href="../add-member/AddMemberWizard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Add New Member</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Operations</span>
+          <a href="../ai-extraction-review/AIExtractionReview.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">AI Document Scanner</span>
+          </a>
+          <a href="../qr-membership-card/QRMembershipCard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">QR Membership Cards</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Recommendations</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Cooperative Bank Info</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Organization</span>
+          <a href="../officer-management/OfficerManagement.html" aria-current="page" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-sidebar-plum border border-light-surface-container-lowest">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-sidebar-plum shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-label text-label-md">Officers &amp; Staff</span>
+            </span>
+            <span class="sidebar-label w-2 h-2 rounded-full bg-sidebar-plum shrink-0" aria-hidden="true"></span>
+          </a>
+          <a href="../roles-permissions/RolesPermissions.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Roles &amp; Permissions</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Communication</span>
+          <a href="../sms-center/SMSCenter.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">sms</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">SMS Management</span>
+          </a>
+          <a href="../notification-centre/NotificationCentre.html" class="sidebar-link flex items-center justify-between gap-2 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Notifications</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest text-sidebar-plum font-label text-label-sm tabular-nums">5</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-primary-container uppercase tracking-wider">Security &amp; System</span>
+          <a href="../audit-logs/AuditLogs.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Audit Logs</span>
+          </a>
+          <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-md text-light-on-primary hover:bg-sidebar-plum-deep">
+            <span class="sidebar-icon material-symbols-outlined text-title-md text-light-on-primary shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">System Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-sidebar-plum-deep">
+      <div class="rounded-lg bg-sidebar-plum-deep border border-light-primary-container p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-light-on-primary">LAN Server</span>
+          <span class="inline-flex items-center gap-1.5 text-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success-container" aria-hidden="true"></span>
+            <span class="sidebar-label">Online</span>
+          </span>
+        </div>
+        <div class="sidebar-label flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">SMS &amp; AI Cloud</span>
+          <span class="font-label text-label-sm text-success-container">Connected</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">search</span>
+        <input type="search" placeholder="Global search: Officer, Member, NIC, Audit (Ctrl+K)..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden xl:flex flex-col items-end pr-2 border-r border-light-outline-variant">
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-06 • 06:58 AM</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Workstation 01 (LAN)</span>
+        </div>
+        <button type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-md font-label text-light-on-surface hover:bg-light-surface-container">EN / සිං / த</button>
+        <a href="../notification-centre/NotificationCentre.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-lO0P_oaq3nEGgPsGCHnHNqYCbmV0EUku6oyUGxJSxQjsoVHpawwxSpXiHRGc_X4JiflYh53NT74MOsRM5WGJMC_LGQuwcQn4dSSn5JJtw_I-oryZjATlxrdSVyY0p4WQkGMYX12f8KcqIUE5P3MlKkePund3kWLS1z5h1bG31bX_CyB1nq3dBgcGIMGyR9rLN-rcJ217yn-e5WaEdFBpWDJrpiX4vFSLXTdIveb-iyiMP4ueLR_0" alt="K. M. Kumara" class="w-9 h-9 rounded-full object-cover border border-soft-gold">
+          <div class="hidden md:flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface">K. M. Kumara</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Senior Member Manager</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 flex flex-col gap-5">
+      <!-- Breadcrumb & Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-light-on-surface-variant">
+            <a href="../dashboard/Dashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-surface font-label">Officers &amp; Staff Management</span>
+          </nav>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Officers &amp; Staff Management</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">download</span>
+            Export Officer List
+          </button>
+          <button type="button" data-officer-tab="add" class="officer-tab-trigger inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            Add New Officer
+          </button>
+        </div>
+      </div>
+
+      <!-- Officers Dashboard KPI Grid (6 Metrics) -->
+      <section aria-label="Officer Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface-variant">Total Officers</span>
+          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">34</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface-variant">Active Officers</span>
+          <span class="font-headline text-headline-lg text-success tabular-nums">31</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface-variant">Inactive Officers</span>
+          <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">3</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface-variant">Admin Officers</span>
+          <span class="font-headline text-headline-lg text-light-primary tabular-nums">18</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface-variant">Field Officers</span>
+          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">16</span>
+        </article>
+        <article class="bg-soft-gold-tint border border-soft-gold rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-soft-gold-tint">Newly Added (30d)</span>
+          <span class="font-headline text-headline-lg text-on-soft-gold-tint tabular-nums">4</span>
+        </article>
+      </section>
+
+      <!-- Sub-navigation Tabs: Directory | Add New Officer | Officer Profile -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+        <div role="tablist" class="flex overflow-x-auto border-b border-light-outline-variant bg-light-surface-container-low px-2">
+          <button type="button" role="tab" aria-selected="true" data-officer-tab="directory" class="officer-tab px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap">Officers Directory</button>
+          <button type="button" role="tab" aria-selected="false" data-officer-tab="add" class="officer-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Add New Officer</button>
+          <button type="button" role="tab" aria-selected="false" data-officer-tab="profile" class="officer-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Officer Profile (OFF-NKW-014)</button>
+        </div>
+
+        <!-- TAB 1: Officers Directory -->
+        <div data-officer-panel="directory" class="officer-panel p-5 flex flex-col gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">search</span>
+              <input type="search" placeholder="Search officer name, ID, NIC, or mobile..." class="w-full rounded border border-light-outline-variant pl-10 pr-3 py-2 text-body-md">
+            </div>
+            <div class="md:col-span-3">
+              <select aria-label="Filter by designation" class="w-full rounded border border-light-outline-variant px-3 py-2 text-body-md">
+                <option>All Designations</option>
+                <option>Senior Member Manager</option>
+                <option>Secretary</option>
+                <option>Field Officer</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select aria-label="Filter by department" class="w-full rounded border border-light-outline-variant px-3 py-2 text-body-md">
+                <option>All Departments</option>
+                <option>Membership</option>
+                <option>Administration</option>
+                <option>Finance</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select aria-label="Filter by status" class="w-full rounded border border-light-outline-variant px-3 py-2 text-body-md">
+                <option>All Statuses</option>
+                <option>Active</option>
+                <option>Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Officer ID</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Officer Name</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Designation &amp; Dept</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Assigned Role</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-mono text-mono-md tabular-nums">OFF-NKW-014</td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-lO0P_oaq3nEGgPsGCHnHNqYCbmV0EUku6oyUGxJSxQjsoVHpawwxSpXiHRGc_X4JiflYh53NT74MOsRM5WGJMC_LGQuwcQn4dSSn5JJtw_I-oryZjATlxrdSVyY0p4WQkGMYX12f8KcqIUE5P3MlKkePund3kWLS1z5h1bG31bX_CyB1nq3dBgcGIMGyR9rLN-rcJ217yn-e5WaEdFBpWDJrpiX4vFSLXTdIveb-iyiMP4ueLR_0" alt="K. M. Kumara" class="w-9 h-9 rounded-full object-cover">
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-md">K. M. Kumara</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">කේ. එම්. කුමාර</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md">Senior Member Manager • Membership</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Executive Officer</span></td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" data-officer-tab="profile" class="officer-tab-trigger font-label text-label-md text-light-primary hover:underline">View Profile</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-mono text-mono-md tabular-nums">OFF-NKW-004</td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWx2dt4jNFV3wy2rl6zbbfE8KIp6acznryeTzOjHaLEFXDaUpMIkQUJI8pQdjIcYAzFSnJlqqQE72KvvzZ8e8Th0vr7ddf_MuPGixVZ-cJPgtPDbh7n9ntFm6Ge7zUhyqNNUwC3Q0lgBUdzoHSmTltEa_xLMz-XGTYhNOuMb_3oOvKU0cj07JbPRJvXsoGCpBCFgO4MVjdk8kB9yUuXs31CgR6hVOPUm5B2i-1xmxD5D8Xzsrx6Gg" alt="P. A. Nimali Wijeratne" class="w-9 h-9 rounded-full object-cover">
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-md">P. A. Nimali Wijeratne</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">පී. ඒ. නිමාලි විජේරත්න</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md">Society Secretary • Administration</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-soft-gold-tint text-on-soft-gold-tint font-label text-label-sm">Secretary</span></td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" data-officer-tab="profile" class="officer-tab-trigger font-label text-label-md text-light-primary hover:underline">View Profile</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Add New Officer Form -->
+        <div data-officer-panel="add" class="officer-panel hidden p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Register New Officer / Staff Member</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Assign department, designation, and role-based system access.</p>
+            </div>
+            <span class="px-3 py-1 rounded bg-light-surface-container font-mono text-mono-md text-light-primary tabular-nums">Auto Officer ID: OFF-NKW-035</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Full Name (English) *</span><input type="text" placeholder="e.g. R. M. Saman Perera" class="rounded border border-light-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Name in Sinhala</span><input type="text" placeholder="ආර්. එම්. සමන් පෙරේරා" class="rounded border border-light-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Name in Tamil</span><input type="text" placeholder="ஆர். எம். சமன் பெரேரா" class="rounded border border-light-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">NIC Number *</span><input type="text" placeholder="199012345678" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Mobile Number *</span><input type="tel" placeholder="077 000 0000" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">WhatsApp Number</span><input type="tel" placeholder="077 000 0000" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Email Address</span><input type="email" placeholder="officer@nikaweriyacoop.lk" class="rounded border border-light-outline-variant px-3 py-2 text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Department *</span><select class="rounded border border-light-outline-variant px-3 py-2 text-body-md"><option>Membership</option><option>Administration</option><option>Finance</option><option>Field Operations</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Designation *</span><select class="rounded border border-light-outline-variant px-3 py-2 text-body-md"><option>Membership Officer</option><option>Field Officer</option><option>Data Entry Officer</option><option>Accountant</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Employment Type</span><select class="rounded border border-light-outline-variant px-3 py-2 text-body-md"><option>Permanent</option><option>Contract</option><option>Board Appointed</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Appointment Date</span><input type="date" value="2026-12-06" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Assigned System Role *</span><select class="rounded border border-light-outline-variant px-3 py-2 text-body-md"><option>Membership Officer</option><option>Field Officer</option><option>Data Entry Officer</option><option>Auditor</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">System Username *</span><input type="text" placeholder="saman.perera" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-body-md"></label>
+            <label class="md:col-span-2 flex flex-col gap-1"><span class="font-label text-label-md">Residential Address</span><input type="text" placeholder="Address &amp; GN Division" class="rounded border border-light-outline-variant px-3 py-2 text-body-md"></label>
+          </div>
+
+          <div class="pt-4 border-t border-light-outline-variant flex items-center justify-between">
+            <label class="inline-flex items-center gap-2"><input type="checkbox" checked class="rounded border-light-outline text-light-primary"><span class="font-body text-body-md">Activate ERP login account immediately</span></label>
+            <button type="button" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Save &amp; Create Officer</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: Officer Profile -->
+        <div data-officer-panel="profile" class="officer-panel hidden p-6 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-lO0P_oaq3nEGgPsGCHnHNqYCbmV0EUku6oyUGxJSxQjsoVHpawwxSpXiHRGc_X4JiflYh53NT74MOsRM5WGJMC_LGQuwcQn4dSSn5JJtw_I-oryZjATlxrdSVyY0p4WQkGMYX12f8KcqIUE5P3MlKkePund3kWLS1z5h1bG31bX_CyB1nq3dBgcGIMGyR9rLN-rcJ217yn-e5WaEdFBpWDJrpiX4vFSLXTdIveb-iyiMP4ueLR_0" alt="K. M. Kumara" class="w-16 h-16 rounded-full object-cover border-2 border-soft-gold">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">K. M. Kumara (OFF-NKW-014)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Senior Member Manager • Membership Department • Active</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md">Reset Access</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-error text-light-on-error font-label text-label-md">Deactivate Account</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+              <h3 class="font-title text-title-md">Assigned Role &amp; Permissions</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Role: <strong>Executive Officer</strong> (View, Create, Edit, Approve Members; AI Review; Reports)</p>
+              <a href="../roles-permissions/RolesPermissions.html" class="font-label text-label-md text-light-primary hover:underline">Manage Role Matrix →</a>
+            </div>
+            <div class="border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+              <h3 class="font-title text-title-md">Recent Officer Activity</h3>
+              <p class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">2026-12-06 06:45 • Approved Member NKW-2026-0412</p>
+              <p class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">2026-12-05 16:12 • Reviewed AI Scan App_NKW_0415.pdf</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.officer-tab');
+      var triggers = document.querySelectorAll('.officer-tab-trigger');
+      var panels = document.querySelectorAll('.officer-panel');
+      function switchTab(target) {
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-officer-tab') === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'officer-tab px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap'
+            : 'officer-tab px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap';
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('hidden', p.getAttribute('data-officer-panel') !== target);
+        });
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { switchTab(t.getAttribute('data-officer-tab')); }); });
+      triggers.forEach(function (t) { t.addEventListener('click', function () { switchTab(t.getAttribute('data-officer-tab')); }); });
+    })();
+  </script>
+
+
+</body></html>

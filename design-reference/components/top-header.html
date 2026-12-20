@@ -1,0 +1,37 @@
+<!-- COMPONENT: top-header (from executive_dashboard) -->
+<header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Global Search -->
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">search</span>
+        <input type="search" placeholder="Global search: Member, NIC, Officer, Document (Ctrl+K)..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+
+      <!-- Topbar Right Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Date & Time -->
+        <div class="hidden xl:flex flex-col items-end pr-2 border-r border-light-outline-variant">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-06 • 06:45 AM</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Workstation 01 (LAN)</span>
+        </div>
+
+        <!-- Language Selector -->
+        <button type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-md font-label text-light-on-surface hover:bg-light-surface-container">
+          EN / සිං / த
+        </button>
+
+        <!-- Notifications -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">5</span>
+        </button>
+
+        <!-- Logged-in Officer Profile -->
+        <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDktUE-XusrX0l4wVVHbTqvQSCHB6FT61PGXK-_5NXZMLu3NuAMte1gAM8vmehJ5bOChYRgprAtvRSjMgh-IZVzJqbaFYLor4cpzdogRV0_e81zX6FXahpNS-Krm0Qi9OuJ56XoJ8bRauN-wZ7jmz6oxxnv_TnfhmUuTZgQoOpWElrR-3V5Bi63r5xFG8jFJ19ePUBIOXlBWWyIwJzOIjBPgLbr7jrnLjSFNVv85Srz2afU3w5551wP" alt="K. M. Kumara" class="w-9 h-9 rounded-full object-cover border border-soft-gold">
+          <div class="hidden md:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">K. M. Kumara</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Senior Member Manager</span>
+          </div>
+        </div>
+      </div>
+    </header>

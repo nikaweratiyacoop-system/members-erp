@@ -71,7 +71,7 @@ export function App() {
       <I18nProvider>
         <AuthProvider>
           <DeviceGate>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/verify/:token" element={<QrVerifyPage />} />

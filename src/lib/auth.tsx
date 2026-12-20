@@ -1,5 +1,17 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { apiFetch } from './api';
+import { isSupabaseConfigured, supabase } from './supabase';
+
+const SUPER_ADMIN_PERMISSIONS = [
+  'dashboard:view', 'dashboard:export',
+  'members:view', 'members:create', 'members:edit', 'members:delete', 'members:approve', 'members:export',
+  'registration:view', 'registration:create', 'registration:edit', 'registration:approve', 'registration:export', 'registration:manage',
+  'documents_qr:view', 'documents_qr:create', 'documents_qr:edit', 'documents_qr:delete', 'documents_qr:approve', 'documents_qr:export',
+  'officers:view', 'officers:create', 'officers:edit', 'officers:export',
+  'finance:view', 'finance:create', 'finance:edit', 'finance:approve', 'finance:export', 'finance:manage',
+  'sms:view', 'sms:create', 'sms:approve', 'sms:export',
+  'system:view', 'system:edit', 'system:manage', 'system:export',
+];
 
 export interface AuthUser {
   id: string;
@@ -49,6 +61,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshMe = useCallback(async () => {
     try {
+      if (isSupabaseConfigured && supabase) {
+        const { data: sessData } = await supabase.auth.getSession();
+        const sbUser = sessData?.session?.user;
+        if (!sbUser) {
+          setUser(null);
+          return;
+        }
+        const { data: profile } = await supabase
+          .from('user_profiles')
+          .select('username, display_name, email, role_slug, is_active')
+          .eq('id', sbUser.id)
+          .maybeSingle();
+        setUser({
+          id: sbUser.id,
+          username: profile?.username || sbUser.user_metadata?.username || sbUser.email || 'admin',
+          displayName: profile?.display_name || sbUser.user_metadata?.display_name || 'Shamil Dev',
+          email: profile?.email || sbUser.email || null,
+          roleId: 'super-admin',
+          roleName: 'Super Administrator',
+          roleSlug: profile?.role_slug || 'super-admin',
+          officerId: null,
+          officerCode: profile?.username || 'OFF-NKW-001',
+          designation: 'Super Administrator',
+          photoPath: null,
+          permissions: SUPER_ADMIN_PERMISSIONS,
+        });
+        return;
+      }
       const data = await apiFetch<{ user: AuthUser | null }>('/api/auth/session');
       setUser(data.user);
     } catch {
@@ -69,6 +109,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refreshMe, notify]);
 
   const login = async (username: string, password: string, rememberWorkstation = true) => {
+    if (isSupabaseConfigured && supabase) {
+      const trimmed = username.trim();
+      const email =
+        trimmed.includes('@')
+          ? trimmed
+          : trimmed.toUpperCase() === 'OFF-NKW-001'
+          ? 'admin@nikaweriyacoop.lk'
+          : `${trimmed.toLowerCase()}@nikaweriyacoop.lk`;
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error || !data.user) {
+        throw new Error(error?.message || 'Invalid credentials.');
+      }
+      await refreshMe();
+      const authUser: AuthUser = {
+        id: data.user.id,
+        username: trimmed,
+        displayName: data.user.user_metadata?.display_name || 'Shamil Dev',
+        email: data.user.email || email,
+        roleId: 'super-admin',
+        roleName: 'Super Administrator',
+        roleSlug: 'super-admin',
+        officerId: null,
+        officerCode: trimmed,
+        designation: 'Super Administrator',
+        photoPath: null,
+        permissions: SUPER_ADMIN_PERMISSIONS,
+      };
+      setUser(authUser);
+      return authUser;
+    }
     const data = await apiFetch<{ user: AuthUser }>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ username, password, rememberWorkstation }),
@@ -79,7 +149,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
-      await apiFetch('/api/auth/logout', { method: 'POST' });
+      if (isSupabaseConfigured && supabase) {
+        await supabase.auth.signOut();
+      } else {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      }
     } finally {
       setUser(null);
     }

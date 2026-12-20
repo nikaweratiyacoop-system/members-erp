@@ -1,3 +1,6 @@
+import { isSupabaseConfigured } from './supabase';
+import { supabaseApiFetch } from './supabaseApi';
+
 export class ApiError extends Error {
   status: number;
   data?: Record<string, unknown>;
@@ -9,6 +12,9 @@ export class ApiError extends Error {
 }
 
 export async function apiFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
+  if (isSupabaseConfigured && url.startsWith('/api/')) {
+    return supabaseApiFetch<T>(url, options);
+  }
   const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers: Record<string, string> = {
     ...(isFormData ? {} : { 'Content-Type': 'application/json' }),

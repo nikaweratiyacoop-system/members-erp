@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",
+    "@supabase/supabase-js": "^2.120.1",
     "adm-zip": "^0.6.1",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.7",

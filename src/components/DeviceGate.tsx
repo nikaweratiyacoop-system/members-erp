@@ -34,8 +34,7 @@ export const DeviceGate: React.FC<{ children: React.ReactNode }> = ({ children }
   const checkStatus = useCallback(async () => {
     try {
       const res = await fetch('/api/devices/status', { credentials: 'include' });
-      if (!res.ok) {
-        // Fail open only if endpoint is unreachable? No, fail closed if 403/500, or show error
+      if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) {
         setStatus({ authorized: true });
         return;
       }
@@ -50,7 +49,8 @@ export const DeviceGate: React.FC<{ children: React.ReactNode }> = ({ children }
         setPendingRequestId(null);
       }
     } catch {
-      // Network error: keep current state or allow retry
+      // Static hosting (GitHub Pages) has no local /api/devices/status endpoint
+      setStatus({ authorized: true });
     } finally {
       setChecking(false);
     }

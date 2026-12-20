@@ -340,7 +340,7 @@ export function ReportsPage() {
             ${
               layout.showHeader
                 ? `<div class="hdr">
-                    ${layout.showLogo !== false ? `<img src="${window.location.origin}/assets/official-emblem.png" alt="Cooperative Emblem" class="hdr-logo" style="height:${layout.logoSize ?? 56}px;" />` : ''}
+                    ${layout.showLogo !== false ? `<img src="${window.location.origin}${import.meta.env.BASE_URL}assets/official-emblem.png" alt="Cooperative Emblem" class="hdr-logo" style="height:${layout.logoSize ?? 56}px;" />` : ''}
                     <h2>${escapeHtml(layout.title)}</h2>
                     <p>${escapeHtml(layout.subtitle)}</p>
                     ${layout.showGeneratedDate ? `<div class="gen-date">Generated: ${new Date().toLocaleString()}</div>` : ''}

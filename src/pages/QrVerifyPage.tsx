@@ -33,7 +33,7 @@ export function QrVerifyPage() {
     <div className="min-h-screen bg-light-surface flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 flex flex-col gap-5 text-center">
         <div className="flex flex-col items-center gap-2">
-          <img src="/assets/official-emblem.png" alt="Nikaweriya Cooperative Society" className="w-16 h-16 rounded-full border-2 border-soft-gold p-1 bg-white" />
+          <img src={`${import.meta.env.BASE_URL}assets/official-emblem.png`} alt="Nikaweriya Cooperative Society" className="w-16 h-16 rounded-full border-2 border-soft-gold p-1 bg-white" />
           <h1 className="font-headline text-title-lg text-light-primary">Membership QR Verification</h1>
           <span className="font-mono text-body-sm text-light-on-surface-variant">{token}</span>
         </div>

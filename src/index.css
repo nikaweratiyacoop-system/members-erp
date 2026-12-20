@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  font-size: 13px;
+}
+
 :root {
   --theme-primary: #CC0000;
   --theme-secondary: #16A34A;

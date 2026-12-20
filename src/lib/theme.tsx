@@ -480,7 +480,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
   const [previewTheme, setPreviewTheme] = useState<string | null>(null);
   const [branding, setBranding] = useState<BrandingConfig>({
-    logoUrl: '/assets/official-emblem.png',
+    logoUrl: `${import.meta.env.BASE_URL}assets/official-emblem.png`,
     logoSize: 56,
   });
 

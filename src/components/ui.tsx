@@ -62,7 +62,7 @@ export function Avatar({
       className={`${dims} rounded-full flex items-center justify-center shrink-0 overflow-hidden select-none p-1`}
     >
       <img
-        src="/default-profile.png"
+        src={`${import.meta.env.BASE_URL}default-profile.png`}
         alt={name}
         className="w-full h-full object-contain"
       />

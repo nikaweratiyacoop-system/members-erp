@@ -1,6 +1,15 @@
 import { isSupabaseConfigured } from './supabase';
 import { supabaseApiFetch } from './supabaseApi';
 
+export function assetUrl(path: string): string {
+  const clean = path.replace(/^\/+/, '');
+  const base =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/members-erp')
+      ? '/members-erp/'
+      : import.meta.env.BASE_URL || '/';
+  return `${base}${clean}`;
+}
+
 export class ApiError extends Error {
   status: number;
   data?: Record<string, unknown>;

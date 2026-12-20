@@ -1,4 +1,5 @@
 ﻿import React from 'react';
+import { assetUrl } from '../lib/api';
 
 export function StatusBadge({ status }: { status: string }) {
   const norm = status.toUpperCase();
@@ -62,7 +63,7 @@ export function Avatar({
       className={`${dims} rounded-full flex items-center justify-center shrink-0 overflow-hidden select-none p-1`}
     >
       <img
-        src={`${import.meta.env.BASE_URL}default-profile.png`}
+        src={assetUrl('default-profile.png')}
         alt={name}
         className="w-full h-full object-contain"
       />

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { apiFetch } from './api';
+import { apiFetch, assetUrl } from './api';
 
 export type ThemeCategory = 'gradient' | 'solid' | 'special';
 
@@ -480,7 +480,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
   const [previewTheme, setPreviewTheme] = useState<string | null>(null);
   const [branding, setBranding] = useState<BrandingConfig>({
-    logoUrl: `${import.meta.env.BASE_URL}assets/official-emblem.png`,
+    logoUrl: assetUrl('assets/official-emblem.png'),
     logoSize: 56,
   });
 

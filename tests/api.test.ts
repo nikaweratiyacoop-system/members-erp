@@ -26,17 +26,43 @@ async function req(path: string, opts: RequestInit & { cookie?: string } = {}) {
   return { status: res.status, json, text, setCookie, headers: res.headers };
 }
 
+let tempRoUserId: string | null = null;
+
 test.before(async () => {
   const app = createApp();
   server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const addr = server.address() as { port: number };
   baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  // Provision isolated Read-Only test user so RBAC tests are reproducible without demo data
+  const roRole = await prisma.role.findFirst({ where: { slug: 'read-only' } });
+  if (roRole) {
+    const bcrypt = await import('bcryptjs');
+    const passwordHash = await bcrypt.default.hash('Viewer@2026', 10);
+    const created = await prisma.user.upsert({
+      where: { username: 'TEST-RO-001' },
+      update: { passwordHash, isActive: true, roleId: roRole.id },
+      create: {
+        username: 'TEST-RO-001',
+        email: 'test-ro-001@nikaweriyacoop.local',
+        passwordHash,
+        displayName: 'Test Read-Only User',
+        isActive: true,
+        roleId: roRole.id,
+      },
+    });
+    tempRoUserId = created.id;
+  }
 });
 
 test.after(async () => {
+  if (tempRoUserId) {
+    await prisma.user.delete({ where: { id: tempRoUserId } }).catch(() => {});
+  }
   await new Promise<void>((resolve) => server.close(() => resolve()));
   await prisma.$disconnect();
+  setTimeout(() => process.exit(0), 100).unref();
 });
 
 test('1. Unauthenticated access is blocked & health check works', async () => {
@@ -61,7 +87,7 @@ test('2. Login, RBAC enforcement for Read-Only vs Super Admin, and Audit immutab
   // Login as Read-Only User
   const roLogin = await req('/api/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ username: 'OFF-NKW-022', password: 'Viewer@2026' }),
+    body: JSON.stringify({ username: 'TEST-RO-001', password: 'Viewer@2026' }),
   });
   assert.equal(roLogin.status, 200);
   const roCookie = roLogin.setCookie!.split(';')[0];
@@ -224,7 +250,7 @@ test('5. Recommendations, Reports (PDF/XLSX), Bulk QR PDF, Import validation, an
 
   const roLogin = await req('/api/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ username: 'OFF-NKW-022', password: 'Viewer@2026' }),
+    body: JSON.stringify({ username: 'TEST-RO-001', password: 'Viewer@2026' }),
   });
   const roCookie = roLogin.setCookie!.split(';')[0];
 
@@ -289,10 +315,13 @@ test('5. Recommendations, Reports (PDF/XLSX), Bulk QR PDF, Import validation, an
   assert.ok(bulkQr.headers.get('content-type')?.includes('application/pdf'));
 
   // Import validation blocks invalid & duplicate NICs
+  const psRes = await req('/api/admin-areas/polling-stations', { cookie });
+  const firstPsId = (psRes.json.items as Array<{ id: string }>)[0]?.id;
   const valRes = await req('/api/import/validate', {
     method: 'POST',
     cookie,
     body: JSON.stringify({
+      defaultPollingDivisionId: firstPsId,
       mapping: { fullNameEn: 'name', nic: 'nic', mobile: 'mobile' },
       rows: [
         { name: 'Invalid Row', nic: 'badnic', mobile: '077' },

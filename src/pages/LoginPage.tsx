@@ -10,6 +10,8 @@ import {
   Loader2,
   Lock,
   LogIn,
+  Monitor,
+  Download,
   ShieldCheck,
   Users,
   Wifi,
@@ -104,7 +106,7 @@ export function LoginPage() {
   ];
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-slate-100 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div className="min-h-screen w-full relative overflow-hidden bg-slate-100 flex flex-col items-center justify-center gap-6 p-4 sm:p-6 lg:p-10">
       {/* Main Split-Screen Card */}
       <div className="relative z-10 w-full max-w-5xl bg-white rounded-3xl shadow-[0_24px_70px_-20px_rgba(15,23,42,0.18)] border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Brand Showcase Panel (Single Clean Color from Active Theme) */}
@@ -349,6 +351,46 @@ export function LoginPage() {
           </footer>
         </main>
       </div>
+
+      {/* Official Windows Desktop Application Download Section */}
+      {!(window as unknown as { coopDesktop?: unknown }).coopDesktop && (
+        <section className="relative z-10 w-full max-w-5xl bg-white rounded-2xl border border-slate-200/90 shadow-sm px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div className="flex items-start gap-4">
+            <div
+              className="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm"
+              style={{ backgroundColor: 'var(--theme-primary, #CC0000)' }}
+            >
+              <Monitor className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900">
+                  Nikaweratiya Coop Desktop Application
+                </h3>
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-semibold">
+                  v4.2.0 • 165.8 MB
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600">
+                Manage cooperative members and operations in a dedicated Windows application connected directly to the central Supabase database.
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Windows 10 / Windows 11 – 64-bit • Desktop Shortcut • Auto-Update Ready
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://github.com/nikaweratiyacoop-system/members-erp/releases/download/v4.2.0/Nikaweratiya-Coop-Setup.exe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold shadow-sm transition-colors shrink-0 w-full md:w-auto"
+          >
+            <Download className="w-4 h-4" />
+            <span>DOWNLOAD FOR WINDOWS</span>
+          </a>
+        </section>
+      )}
 
       <Modal open={forgotOpen} onClose={() => setForgotOpen(false)} title="Password Reset Request">
         <form onSubmit={handleForgotSubmit} className="flex flex-col gap-4">

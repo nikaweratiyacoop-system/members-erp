@@ -2,6 +2,7 @@
   "name": "nikaweriya-coop-erp",
   "version": "4.2.0",
   "private": true,
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "concurrently -n API,WEB -c magenta,cyan \"tsx watch server/index.ts\" \"vite\"",
@@ -12,7 +13,8 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "test:api": "tsx --test tests/api.test.ts",
-    "test:e2e": "node tests/e2e.mjs"
+    "test:e2e": "node tests/e2e.mjs",
+    "desktop:build": "electron-builder --config electron-builder.json --win"
   },
   "dependencies": {
     "@prisma/client": "^6.6.0",
@@ -52,6 +54,9 @@
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.21",
     "concurrently": "^9.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-updater": "^6.8.11",
     "playwright-core": "^1.51.1",
     "postcss": "^8.5.3",
     "prisma": "^6.6.0",

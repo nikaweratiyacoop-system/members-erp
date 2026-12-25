@@ -1,0 +1,41 @@
+{
+  "appId": "lk.nikaweratiyacoop.memberserp",
+  "productName": "Nikaweratiya Coop Management System",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "electron/**/*",
+    "public/assets/official-emblem.png",
+    "package.json"
+  ],
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "nikaweratiyacoop-system",
+      "repo": "members-erp"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "public/assets/official-emblem.png",
+    "artifactName": "Nikaweratiya-Coop-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Nikaweratiya Coop Management System",
+    "artifactName": "Nikaweratiya-Coop-Setup.exe"
+  }
+}

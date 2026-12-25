@@ -6,6 +6,7 @@ node_modules/
 # Builds
 dist/
 dist-ssr/
+release/
 *.local
 
 # Environment & Secrets (NEVER commit)

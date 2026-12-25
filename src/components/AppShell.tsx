@@ -643,6 +643,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Right Utilities */}
           <div className="flex items-center gap-2.5 shrink-0">
+            {!(window as unknown as { coopDesktop?: unknown }).coopDesktop && (
+              <a
+                href="https://github.com/nikaweratiyacoop-system/members-erp/releases/download/v4.2.0/Nikaweratiya-Coop-Setup.exe"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Download Nikaweratiya Coop Windows Desktop App (v4.2.0 • 165.8 MB • Windows 10/11 64-bit)"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[12px] font-semibold shadow-sm transition-colors"
+              >
+                <Monitor className="w-3.5 h-3.5" />
+                <span>Download Windows App</span>
+              </a>
+            )}
             <Link
               to="/system/themes"
               title="Color & Theme Settings (21 Themes)"

@@ -1,6 +1,11 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('node:path');
-const { autoUpdater } = require('electron-updater');
+let autoUpdater = null;
+try {
+  ({ autoUpdater } = require('electron-updater'));
+} catch (err) {
+  console.warn('[desktop] Auto-updater unavailable:', err?.message || err);
+}
 
 const APP_URL = 'https://nikaweratiyacoop-system.github.io/members-erp/login';
 const ALLOWED_ORIGINS = new Set([
@@ -90,8 +95,14 @@ function createMainWindow() {
       splashWindow.close();
     }
     mainWindow.show();
-    autoUpdater.autoDownload = false;
-    autoUpdater.checkForUpdates().catch(() => {});
+    if (autoUpdater) {
+      try {
+        autoUpdater.autoDownload = false;
+        autoUpdater.checkForUpdates().catch(() => {});
+      } catch {
+        // ignore updater startup errors
+      }
+    }
   });
 
   mainWindow.loadURL(APP_URL);
@@ -99,6 +110,9 @@ function createMainWindow() {
 
 ipcMain.handle('app:get-version', () => app.getVersion());
 ipcMain.handle('app:check-updates', async () => {
+  if (!autoUpdater) {
+    return { updateAvailable: false, version: app.getVersion(), error: 'Updater unavailable' };
+  }
   try {
     const res = await autoUpdater.checkForUpdates();
     return { updateAvailable: Boolean(res?.updateInfo?.version && res.updateInfo.version !== app.getVersion()), version: res?.updateInfo?.version || app.getVersion() };

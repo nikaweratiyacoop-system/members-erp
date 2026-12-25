@@ -368,7 +368,7 @@ export function LoginPage() {
                   Nikaweratiya Coop Desktop Application
                 </h3>
                 <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-semibold">
-                  v4.2.0 • 165.8 MB
+                  v4.2.1 • Windows 64-bit
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600">
@@ -381,7 +381,7 @@ export function LoginPage() {
           </div>
 
           <a
-            href="https://github.com/nikaweratiyacoop-system/members-erp/releases/download/v4.2.0/Nikaweratiya-Coop-Setup.exe"
+            href="https://github.com/nikaweratiyacoop-system/members-erp/releases/download/v4.2.1/Nikaweratiya-Coop-Setup.exe"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold shadow-sm transition-colors shrink-0 w-full md:w-auto"
